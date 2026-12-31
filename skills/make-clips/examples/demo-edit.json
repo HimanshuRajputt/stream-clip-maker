@@ -1,0 +1,20 @@
+{
+  "id": "demo",
+  "segments": [
+    { "in": 4.2, "out": 7.0 },
+    { "in": 7.0, "out": 7.3 },
+    { "freeze": 7.3, "dur": 2, "grey": true },
+    { "in": 7.3, "out": 9.8 }
+  ],
+  "cam": { "mode": "box" },
+  "hook": { "text": "one simple job", "dur": 2 },
+  "strips": [
+    { "text": "Floor: oh no, not again", "from": 7.25, "to": 7.32 },
+    { "text": "Ball: I meant to do that", "from": 8.0, "to": 9.8 }
+  ],
+  "captions": { "from": "none", "fix": [{ "t0": 4.6, "t1": 5.4, "text": "Almost there" }] },
+  "sfx": [
+    { "kind": "boom", "at": 7.8, "db": -9 },
+    { "kind": "womp", "at": 8.6, "db": -12 }
+  ]
+}
