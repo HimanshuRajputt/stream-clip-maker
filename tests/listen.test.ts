@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { loudnessOf } from "../skills/make-clips/scripts/commands/listen.ts";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, truncateSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -97,4 +98,9 @@ test("with whisper it writes words, and an earlier transcript is not thrown away
   const again = clip(dir, ["listen", "s"], NO_TOOLS);
   assert.match(again.out, /kept the words\.json of an earlier run/);
   assert.equal(read(dir).words.length, 1);
+});
+
+test("a few milliseconds at the end do not count as another half second", () => {
+  const count = (seconds: number) => loudnessOf(new Int16Array(Math.round(seconds * 16000))).db.length;
+  assert.deepEqual([0, 0.02, 0.5, 6, 6.03, 6.2].map(count), [0, 1, 1, 12, 12, 13]);
 });
