@@ -73,7 +73,7 @@ If you do not see a picture above, here is the same thing as a list.
 
 Claude also has **usage limits** in your plan. Reading pictures uses them. For a long stream, one full look is up to about 25 sheets of pictures, and each sheet is about 2,700 tokens (an estimate). A token is a small piece of text or picture that Claude reads. Claude tells you the number of sheets and asks before it reads them.
 
-Your computer: **Mac** is tested. **Windows** and **Linux** are not tested yet. See [What is tested](#what-is-tested).
+Your computer: **Mac** is tested on a real computer. **Windows** and **Linux** passed automatic tests on GitHub's computers, but nobody has followed the install steps there yet. See [What is tested](#what-is-tested).
 
 ## Install
 
@@ -161,9 +161,9 @@ brew install whisper.cpp yt-dlp
 </details>
 
 <details>
-<summary><b>Windows: install steps (not tested yet)</b></summary>
+<summary><b>Windows: install steps</b></summary>
 
-Nobody has tried these steps on a real Windows computer yet. If a step fails, the doctor command and [Problems and fixes](#problems-and-fixes) can help.
+The tool passed automatic tests on Windows, but nobody has followed these install steps on a real Windows computer yet. If a step fails, the doctor command and [Problems and fixes](#problems-and-fixes) can help.
 
 **Step 1. Install the Claude app.**
 Go to <https://claude.com/download>. Download it, run it, and sign in.
@@ -251,9 +251,9 @@ Then quit Claude and open it again. We have not checked that the zip has both pr
 </details>
 
 <details>
-<summary><b>Linux: install steps (not tested yet)</b></summary>
+<summary><b>Linux: install steps</b></summary>
 
-Nobody has tried these steps on a real Linux computer yet. They are for **Ubuntu 24.04 or newer**. Older versions have an ffmpeg that may be too old.
+The tool passed automatic tests on Ubuntu Linux, but nobody has followed these install steps on a real Linux computer yet. They are for **Ubuntu 24.04 or newer**. Older versions have an ffmpeg that may be too old.
 
 **Step 1. Install Claude.**
 The Claude app for Linux is a beta version. Follow <https://code.claude.com/docs/en/desktop-linux>. Or use Claude Code in the terminal: see "The terminal way" below.
@@ -723,25 +723,21 @@ To remove everything, also delete the folder `.stream-clip-maker` in your home f
 
 ## What is tested
 
-This table says what is really checked. "Made-up video" means a fake test video, not a real stream.
-
-<!-- COORDINATOR: after the first GitHub Actions run, update the three "GitHub" cells below with what really happened. If a system fails, write "not working yet". -->
+This table says what is really checked (1 January 2027). "Made-up video" means a fake test video, not a real stream.
 
 | What | Mac | Windows | Linux |
 |---|---|---|---|
-| Automatic tests with made-up video | Passed on one Mac (Apple chip, macOS 15, Node 24, ffmpeg 9.1) | Not tested yet | Not tested yet |
-| `doctor` and the `demo` clip | Passed on the same Mac | Not tested yet | Not tested yet |
+| Automatic tests with made-up video | Passed on one Mac (Apple chip, macOS 15, Node 24, ffmpeg 9.1), and on GitHub's Mac | Passed on GitHub's Windows computer. A few tests that need fake programs are skipped there | Passed on GitHub's Ubuntu computer |
+| `doctor` and the `demo` clip | Passed on both | Passed on GitHub's computer | Passed on GitHub's computer |
 | Three clips from one real stream (48 minutes, 1080p, 60 frames a second) | Built. Same picture and sound as clips the streamer had approved before | Not tested yet | Not tested yet |
-| Automatic tests on GitHub | Planned, not run yet | Planned, not run yet | Planned, not run yet |
-| Install on a clean computer, following this page | Not done yet | Not done yet | Not done yet |
+| Both ways to install from GitHub | Worked in a clean test folder, with Node.js and ffmpeg already installed | Not tested yet | Not tested yet |
+| Install on a brand-new computer, following this page | Not done yet | Not done yet | Not done yet |
 
 Not tested on any system yet:
 
-<!-- COORDINATOR: after the parity check with real recordings and after the install test, update this list. -->
-
 - Finding moments in a new real stream with this version, from start to end.
 - A full session, from a new install to a finished clip, by a new user.
-- Both ways to install, and whether the permission settings of the skill save you questions.
+- Whether the permission settings of the skill save you questions.
 - The multilingual speech model.
 - Downloading a real video from YouTube with this version.
 - The Windows zip of whisper.cpp.
