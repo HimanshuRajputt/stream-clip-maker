@@ -1,0 +1,12 @@
+.DS_Store
+node_modules/
+streams/
+clipmaker.json
+TASTE.md
+*.mp4
+*.mkv
+*.mov
+*.wav
+*.bin
+*.partial
+.env*
