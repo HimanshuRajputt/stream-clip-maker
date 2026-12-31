@@ -1,0 +1,10 @@
+{
+  "name": "stream-clip-maker",
+  "displayName": "Stream Clip Maker",
+  "description": "Turn your own gaming streams into funny vertical clips: hook box, character lines, freeze frames, captions and sounds. Runs on your computer with ffmpeg.",
+  "author": { "name": "HimanshuRajputt" },
+  "homepage": "https://github.com/HimanshuRajputt/stream-clip-maker#readme",
+  "repository": "https://github.com/HimanshuRajputt/stream-clip-maker",
+  "license": "MIT",
+  "keywords": ["video", "shorts", "streaming", "clips", "ffmpeg"]
+}

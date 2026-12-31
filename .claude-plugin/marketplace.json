@@ -1,0 +1,8 @@
+{
+  "name": "stream-clip-maker",
+  "description": "Clip maker for streamers",
+  "owner": { "name": "HimanshuRajputt" },
+  "plugins": [
+    { "name": "stream-clip-maker", "source": "./", "description": "Turn your own streams into vertical clips" }
+  ]
+}
