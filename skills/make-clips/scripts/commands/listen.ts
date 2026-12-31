@@ -17,7 +17,8 @@ const USAGE = "Usage: listen <name>";
 const STEP_S = 0.5;
 
 export function loudnessOf(samples: Int16Array): { stepS: number; db: number[] } {
-  const steps = Math.ceil(samples.length / SAMPLE_RATE / STEP_S);
+  // Some ffmpeg versions add a few milliseconds at the end. A last piece under 0.1 s says nothing, so it is left out.
+  const steps = samples.length ? Math.max(1, Math.ceil(samples.length / SAMPLE_RATE / STEP_S - 0.2)) : 0;
   const db = Array.from({ length: steps }, (_, i) => Math.round(rmsDb(samples, i * STEP_S, (i + 1) * STEP_S) * 10) / 10);
   return { stepS: STEP_S, db };
 }
